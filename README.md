@@ -17,7 +17,7 @@ https://github.com/GeishaPutri/Self-Learning-AI-Agents-Continuum
 Continuum includes a local-first dashboard with a 14-day learning activity
 chart on the initial chat screen.
 
-The project runs automated tests through GitHub Actions.
+The project runs automated tests through GitHub Actions on every push.
 
 ![Continuum web dashboard](public/screenshot.jpe)
 
