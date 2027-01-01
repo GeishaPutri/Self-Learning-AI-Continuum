@@ -10,12 +10,14 @@ modify model weights or claim autonomous fine-tuning.
 
 ## Repository
 
-> Replace the placeholder below with the actual repository URL after creating
-> or publishing the repository.
+https://github.com/GeishaPutri/Self-Learning-AI-Agents-Continuum
 
-```text
-https://github.com/USERNAME/CONTINUUM-SELF-LEARNING-AI-AGENTS
-```
+## Web interface
+
+Continuum includes a local-first dashboard with a 14-day learning activity
+chart on the initial chat screen.
+
+![Continuum web dashboard](public/screenshot.png)
 
 We’re friendly to contributors and welcome pull requests! See
 [CONTRIBUTING.md](CONTRIBUTING.md) for the quick contribution guide. Security
@@ -32,8 +34,8 @@ reports should follow [SECURITY.md](SECURITY.md).
 ### Linux
 
 ```bash
-git clone https://github.com/USERNAME/CONTINUUM-SELF-LEARNING-AI-AGENTS.git
-cd CONTINUUM-SELF-LEARNING-AI-AGENTS
+git clone https://github.com/GeishaPutri/Self-Learning-AI-Agents-Continuum.git
+cd Self-Learning-AI-Agents-Continuum
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
@@ -44,8 +46,8 @@ python -m agent_app.server
 ### Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/USERNAME/CONTINUUM-SELF-LEARNING-AI-AGENTS.git
-cd CONTINUUM-SELF-LEARNING-AI-AGENTS
+git clone https://github.com/GeishaPutri/Self-Learning-AI-Agents-Continuum.git
+cd Self-Learning-AI-Agents-Continuum
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -64,8 +66,8 @@ Then activate and run the server again.
 ### macOS
 
 ```bash
-git clone https://github.com/USERNAME/CONTINUUM-SELF-LEARNING-AI-AGENTS.git
-cd CONTINUUM-SELF-LEARNING-AI-AGENTS
+git clone https://github.com/GeishaPutri/Self-Learning-AI-Agents-Continuum.git
+cd Self-Learning-AI-Agents-Continuum
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip

@@ -6,7 +6,7 @@
   --text: #F5F5F5;
   --muted: #9298A4;
   --border: #292C33;
-  --accent: #A1A1AA;
+  --accent: #8D9EFF;
   --danger: #D36B72;
   --success: #79A88B;
   font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -108,6 +108,58 @@ main { min-width: 0; min-height: 100vh; }
   border: 1px solid var(--border); color: #C5C9D1; font-size: 11px;
 }
 .prompt-grid button:hover { border-color: #555A64; background: #15171C; color: var(--text); }
+.activity-card {
+  margin-top: 30px;
+  padding: 18px 20px 12px;
+  border: 1px solid #343844;
+  background:
+    linear-gradient(135deg, rgba(141,158,255,.08), transparent 48%),
+    rgba(16,18,22,.92);
+  box-shadow: 0 18px 50px rgba(0,0,0,.18);
+}
+.activity-card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+}
+.activity-card-heading > div:first-child { display: grid; gap: 5px; }
+.activity-card-heading span {
+  color: #737985;
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+.activity-card-heading strong { font-size: 12px; font-weight: 600; }
+.activity-value { display: flex; align-items: baseline; gap: 6px; text-align: right; }
+.activity-value strong { color: #DDE3FF; font-size: 24px; letter-spacing: -.04em; }
+.activity-value span { color: #737985; letter-spacing: 0; }
+.welcome-sparkline {
+  width: 100%;
+  height: 150px;
+  display: block;
+  margin-top: 8px;
+  overflow: visible;
+}
+.welcome-sparkline .grid-line { stroke: #292C33; stroke-width: 1; }
+.welcome-sparkline .trend-line {
+  fill: none;
+  stroke: #AEBEFF;
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 4px 8px rgba(141,158,255,.28));
+}
+.welcome-sparkline .trend-area { opacity: .24; }
+.welcome-sparkline .trend-dot {
+  fill: #F5F7FF;
+  stroke: #8D9EFF;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.welcome-sparkline .axis-label {
+  fill: #626873;
+  font-size: 10px;
+  font-family: Inter, ui-sans-serif, sans-serif;
+}
 .context-panel { border-left: 1px solid var(--border); background: rgba(16,18,22,.72); padding: 24px 18px; }
 .context-heading { display: flex; justify-content: space-between; color: #707681; font-size: 9px; letter-spacing: .14em; margin-bottom: 22px; }
 .context-heading small { letter-spacing: 0; }
@@ -118,14 +170,11 @@ main { min-width: 0; min-height: 100vh; }
 .signal-row b { color: var(--text); font-weight: 500; }
 .sparkline { width: 100%; height: 72px; display: block; margin-top: 12px; overflow: visible; }
 .sparkline .grid-line { stroke: #292C33; stroke-width: 1; }
-.sparkline .trend-line { fill: none; stroke: #D1D1D6; stroke-width: 2; vector-effect: non-scaling-stroke; }
+.sparkline .trend-line { fill: none; stroke: #AEBEFF; stroke-width: 2; vector-effect: non-scaling-stroke; }
 .sparkline .trend-area { opacity: .22; }
 .sparkline .trend-dot { fill: #F5F5F5; }
 .chart-caption { display: flex; justify-content: space-between; color: #626873; font-size: 9px; margin-top: 7px; }
 .chart-caption b { color: #C5C9D1; font-weight: 500; }
-.mobile-pulse { display: none; margin-top: 28px; border-top: 1px solid var(--border); padding-top: 18px; }
-.mobile-pulse > div { display: flex; justify-content: space-between; color: #626873; font-size: 9px; letter-spacing: .12em; }
-.mobile-pulse b { color: #AAB0BA; font-weight: 500; letter-spacing: 0; }
 
 .composer {
   position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%);
@@ -227,7 +276,6 @@ main { min-width: 0; min-height: 100vh; }
   .sidebar-footer div { display: none; }
   .chat-layout { grid-template-columns: 1fr; }
   .context-panel { display: none; }
-  .mobile-pulse { display: block; }
   .metric-grid { grid-template-columns: repeat(2,1fr); }
   .metric:nth-child(2) { border-right: 0; }
   .metric:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
@@ -250,7 +298,6 @@ main { min-width: 0; min-height: 100vh; }
   .welcome { padding: 18px 0; }
   .welcome h2 { font-size: 32px; }
   .prompt-grid { grid-template-columns: 1fr; }
-  .mobile-pulse { display: block; }
   .composer { width: calc(100% - 24px); bottom: 72px; }
   .composer-status, .composer-footer > span { display: none; }
   .page-heading { padding: 24px 18px 18px; }

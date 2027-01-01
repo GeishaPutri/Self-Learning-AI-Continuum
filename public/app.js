@@ -373,15 +373,49 @@ function renderSparkline(timeline) {
     ${points.map(([x,y]) => `<circle class="trend-dot" cx="${x}" cy="${y}" r="2"/>`).join("")}
   `;
   $("#chat-sparkline").innerHTML = markup("trend-gradient-desktop");
-  $("#mobile-sparkline").innerHTML = markup("trend-gradient-mobile");
+  renderWelcomeSparkline(values, labels);
   const first = values[0] ?? 0;
   const last = values[values.length - 1] ?? 0;
   const delta = last - first;
   $("#chat-trend-label").textContent = delta > 0 ? "Activity rising" : delta < 0 ? "Activity easing" : "Stable activity";
   $("#chat-trend-value").textContent = `${last} today`;
-  $("#mobile-trend-value").textContent = `${last} today`;
+  $("#welcome-trend-label").textContent = delta > 0 ? "Activity rising" : delta < 0 ? "Activity easing" : "Stable activity";
+  $("#welcome-trend-value").textContent = last;
   $("#chat-sparkline").setAttribute("aria-label", `Learning activity trend from ${labels[0]} to ${labels.at(-1)}`);
-  $("#mobile-sparkline").setAttribute("aria-label", `Learning activity trend from ${labels[0]} to ${labels.at(-1)}`);
+  $("#welcome-sparkline").setAttribute("aria-label", `Learning activity trend from ${labels[0]} to ${labels.at(-1)}`);
+}
+
+function renderWelcomeSparkline(values, labels) {
+  const chart = $("#welcome-sparkline");
+  const width = 640;
+  const height = 150;
+  const padding = { top: 12, right: 12, bottom: 24, left: 34 };
+  const max = Math.max(1, ...values);
+  const plotWidth = width - padding.left - padding.right;
+  const plotHeight = height - padding.top - padding.bottom;
+  const points = values.map((value, index) => [
+    padding.left + (index / Math.max(1, values.length - 1)) * plotWidth,
+    padding.top + plotHeight - (value / max) * plotHeight,
+  ]);
+  const line = points.map(([x, y], index) => `${index ? "L" : "M"}${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+  const area = `${line} L${width - padding.right},${height - padding.bottom} L${padding.left},${height - padding.bottom} Z`;
+  const grid = [0, .5, 1].map((ratio) => {
+    const y = padding.top + plotHeight * ratio;
+    return `<line class="grid-line" x1="${padding.left}" y1="${y}" x2="${width - padding.right}" y2="${y}"/>`;
+  }).join("");
+  const firstLabel = labels[0] ? labels[0].slice(5) : "";
+  const lastLabel = labels.at(-1) ? labels.at(-1).slice(5) : "";
+  chart.innerHTML = `
+    <defs><linearGradient id="welcome-trend-gradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#AEBEFF"/><stop offset="1" stop-color="#AEBEFF" stop-opacity="0"/>
+    </linearGradient></defs>
+    ${grid}
+    <path class="trend-area" d="${area}" fill="url(#welcome-trend-gradient)"/>
+    <path class="trend-line" d="${line}"/>
+    ${points.map(([x,y]) => `<circle class="trend-dot" cx="${x}" cy="${y}" r="3"/>`).join("")}
+    <text class="axis-label" x="${padding.left}" y="${height - 5}">${escapeHtml(firstLabel)}</text>
+    <text class="axis-label" x="${width - padding.right}" y="${height - 5}" text-anchor="end">${escapeHtml(lastLabel)}</text>
+  `;
 }
 
 function renderBars(element, values) {
