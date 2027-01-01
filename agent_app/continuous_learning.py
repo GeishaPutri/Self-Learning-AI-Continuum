@@ -41,5 +41,19 @@ class ContinuousLearner:
                             int(entry.get("score", 0)) / max(1, int(entry.get("feedback_count", 0))),
                         ),
                     )
+                if entry.get("type") == "lesson" or entry.get("promoted"):
+                    stage = "consolidated"
+                elif int(entry.get("feedback_count", 0)) > 0:
+                    stage = "reinforced" if int(entry.get("score", 0)) >= 0 else "correcting"
+                else:
+                    stage = "observing"
+                if entry.get("learning_stage") != stage:
+                    entry["learning_stage"] = stage
+                    self.memory._event(
+                        "learning_stage_changed",
+                        entry.get("id"),
+                        f"memory is now {stage}",
+                        f"type={entry.get('type')}; confidence={entry.get('confidence', 0)}",
+                    )
         self.memory.save()
         return before - count + promoted

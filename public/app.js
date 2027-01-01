@@ -276,6 +276,12 @@ function recordCard(entry) {
 
 async function loadLearning() {
   const { events } = await request("/api/learning/events");
+  const { entries } = await request("/api/memory");
+  const stages = ["observing", "reinforced", "correcting", "consolidated"];
+  $("#learning-stage-metrics").innerHTML = stages.map((stage) => {
+    const count = entries.filter((entry) => (entry.learning_stage || "observing") === stage).length;
+    return `<article class="metric"><span>${stage}</span><strong>${count}</strong></article>`;
+  }).join("");
   $("#learning-list").innerHTML = events.length
     ? events.map((event) => `<article class="record"><h3>${escapeHtml(event.event_type)}</h3><p>${escapeHtml(event.reason)} · ${escapeHtml(event.details)}</p><small>${escapeHtml(event.created_at)}</small></article>`).join("")
     : '<div class="empty">No learning activity recorded yet.</div>';

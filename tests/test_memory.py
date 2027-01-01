@@ -45,6 +45,21 @@ class MemoryTests(unittest.TestCase):
         self.assertIn("Verified response pattern", lessons[0]["lesson"])
         self.assertTrue(interaction["promoted"])
 
+    def test_continuous_learning_tracks_memory_stage(self) -> None:
+        interaction = self.memory.remember(
+            type_="interaction",
+            prompt="How should direct answers be structured?",
+            response="Lead with the answer, then explain briefly.",
+        )
+        self.memory.feedback(interaction["id"], "positive")
+
+        learner = ContinuousLearner(self.memory, interval_seconds=60)
+        learner.run_cycle()
+
+        self.assertEqual(interaction["learning_stage"], "consolidated")
+        events = self.memory.events(20)
+        self.assertTrue(any(event["event_type"] == "learning_stage_changed" for event in events))
+
     def test_sqlite_persists_across_instances(self) -> None:
         entry = self.memory.remember(type_="lesson", lesson="Persistent preference.", source="user", scope="long")
         reloaded = LocalMemory(Path(self.directory.name) / "memory.json")

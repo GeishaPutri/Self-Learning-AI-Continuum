@@ -7,6 +7,7 @@ import re
 import sqlite3
 import threading
 import uuid
+from contextlib import closing
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -48,7 +49,7 @@ class LocalMemory:
         return connection
 
     def _initialize(self) -> None:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.executescript(
                 """
                 PRAGMA journal_mode=WAL;
@@ -68,6 +69,7 @@ class LocalMemory:
                     scope TEXT DEFAULT 'short',
                     confidence REAL DEFAULT 0,
                     promoted INTEGER DEFAULT 0,
+                    learning_stage TEXT DEFAULT 'observing',
                     created_at TEXT NOT NULL,
                     updated_at TEXT NOT NULL,
                     last_used_at TEXT,
@@ -85,9 +87,17 @@ class LocalMemory:
                 CREATE INDEX IF NOT EXISTS learning_events_created ON learning_events(created_at);
                 """
             )
+            columns = {
+                row["name"]
+                for row in connection.execute("PRAGMA table_info(memories)").fetchall()
+            }
+            if "learning_stage" not in columns:
+                connection.execute(
+                    "ALTER TABLE memories ADD COLUMN learning_stage TEXT DEFAULT 'observing'"
+                )
 
     def load(self) -> None:
-        with self.lock, self._connect() as connection:
+        with self.lock, closing(self._connect()) as connection, connection:
             rows = connection.execute("SELECT * FROM memories ORDER BY created_at").fetchall()
             self.entries = [self._row(row) for row in rows]
             self._migrate_legacy_json(connection)
@@ -108,9 +118,9 @@ class LocalMemory:
                     """
                     INSERT OR IGNORE INTO memories
                     (id,type,prompt,response,lesson,source,score,feedback_count,use_count,tags,provider,model,scope,
-                     confidence,promoted,created_at,updated_at,last_used_at,feedback_note)
+                     confidence,promoted,learning_stage,created_at,updated_at,last_used_at,feedback_note)
                     VALUES (:id,:type,:prompt,:response,:lesson,:source,:score,:feedback_count,:use_count,:tags,
-                            :provider,:model,:scope,:confidence,:promoted,:created_at,:updated_at,:last_used_at,:feedback_note)
+                            :provider,:model,:scope,:confidence,:promoted,:learning_stage,:created_at,:updated_at,:last_used_at,:feedback_note)
                     """,
                     {
                         "id": entry.get("id", str(uuid.uuid4())),
@@ -128,6 +138,7 @@ class LocalMemory:
                         "scope": entry.get("scope", "long" if entry.get("type") == "lesson" else "short"),
                         "confidence": entry.get("confidence", 0),
                         "promoted": int(entry.get("promoted", False)),
+                        "learning_stage": entry.get("learning_stage", "observing"),
                         "created_at": entry.get("created_at", utc_now()),
                         "updated_at": entry.get("updated_at", utc_now()),
                         "last_used_at": entry.get("last_used_at"),
@@ -147,15 +158,15 @@ class LocalMemory:
 
     def save(self) -> None:
         with self.lock:
-            with self._connect() as connection:
+            with closing(self._connect()) as connection, connection:
                 for entry in self.entries:
                     connection.execute(
                         """
                         INSERT OR REPLACE INTO memories
                         (id,type,prompt,response,lesson,source,score,feedback_count,use_count,tags,provider,model,scope,
-                         confidence,promoted,created_at,updated_at,last_used_at,feedback_note)
+                         confidence,promoted,learning_stage,created_at,updated_at,last_used_at,feedback_note)
                         VALUES (:id,:type,:prompt,:response,:lesson,:source,:score,:feedback_count,:use_count,:tags,
-                                :provider,:model,:scope,:confidence,:promoted,:created_at,:updated_at,:last_used_at,:feedback_note)
+                                :provider,:model,:scope,:confidence,:promoted,:learning_stage,:created_at,:updated_at,:last_used_at,:feedback_note)
                         """,
                         {
                             **entry,
@@ -164,6 +175,7 @@ class LocalMemory:
                             "scope": entry.get("scope", "short"),
                             "confidence": entry.get("confidence", 0),
                             "feedback_note": entry.get("feedback_note", ""),
+                            "learning_stage": entry.get("learning_stage", "observing"),
                         },
                     )
 
@@ -218,6 +230,7 @@ class LocalMemory:
                 "tags": self._tags(f"{lesson} {prompt}"),
                 "confidence": 0.0,
                 "promoted": False,
+                "learning_stage": "observing",
                 "created_at": utc_now(),
                 "updated_at": utc_now(),
                 "last_used_at": None,
@@ -370,17 +383,17 @@ class LocalMemory:
     def clear(self) -> None:
         with self.lock:
             self.entries = []
-            with self._connect() as connection:
+            with closing(self._connect()) as connection, connection:
                 connection.execute("DELETE FROM memories")
             self._event("memory_cleared", None, "user request", "")
 
     def events(self, limit: int = 100) -> list[dict[str, Any]]:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             rows = connection.execute("SELECT * FROM learning_events ORDER BY created_at DESC LIMIT ?", (limit,))
             return [dict(row) for row in rows]
 
     def _event(self, event_type: str, entry_id: str | None, reason: str, details: str) -> None:
-        with self._connect() as connection:
+        with closing(self._connect()) as connection, connection:
             connection.execute(
                 "INSERT INTO learning_events (id,event_type,entry_id,reason,details,created_at) VALUES (?,?,?,?,?,?)",
                 (str(uuid.uuid4()), event_type, entry_id, reason, details, utc_now()),
