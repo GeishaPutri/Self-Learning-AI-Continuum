@@ -17,7 +17,7 @@ https://github.com/GeishaPutri/Self-Learning-AI-Agents-Continuum
 Continuum includes a local-first dashboard with a 14-day learning activity
 chart on the initial chat screen.
 
-![Continuum web dashboard](public/screenshot.png)
+![Continuum web dashboard](public/screenshot.jpe)
 
 We’re friendly to contributors and welcome pull requests! See
 [CONTRIBUTING.md](CONTRIBUTING.md) for the quick contribution guide. Security
