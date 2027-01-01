@@ -1,0 +1,13 @@
+data/memory.json
+data/memory.json.tmp-*
+data/memory.db
+data/memory.db-shm
+data/memory.db-wal
+data/providers.enc
+data/.provider.key
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/

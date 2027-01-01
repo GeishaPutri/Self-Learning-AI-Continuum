@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090B0F">
+    <title>Continuum — Self Learning AI Intelligence Platform</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Continuum home">
+          <span class="brand-mark">C</span>
+          <span><strong>CONTINUUM</strong><small>Self Learning AI</small></span>
+        </a>
+        <button id="new-chat" class="new-chat" type="button"><span>＋</span> New conversation</button>
+
+        <nav aria-label="Primary navigation">
+          <span class="nav-label">Intelligence</span>
+          <button class="nav-item active" data-view="chat"><span>⌁</span> AI Chat</button>
+          <button class="nav-item" data-view="history"><span>◷</span> Conversations</button>
+          <button class="nav-item" data-view="memory"><span>◇</span> AI Memory</button>
+          <button class="nav-item" data-view="knowledge"><span>▤</span> Knowledge Base</button>
+          <button class="nav-item" data-view="learning"><span>↻</span> Learning Activity</button>
+          <button class="nav-item" data-view="feedback"><span>◎</span> Feedback Analysis</button>
+
+          <span class="nav-label">System</span>
+          <button class="nav-item" data-view="providers"><span>↗</span> Model Providers</button>
+          <button class="nav-item" data-view="analytics"><span>⌗</span> Learning Analytics</button>
+          <button class="nav-item" data-view="monitor"><span>◉</span> Performance</button>
+          <button class="nav-item" data-view="settings"><span>⚙</span> Settings</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <span class="status-indicator" id="status-indicator"></span>
+          <div><strong id="system-status">Checking system</strong><small>Local runtime</small></div>
+        </div>
+      </aside>
+
+      <main>
+        <header class="topbar">
+          <div class="topbar-title">
+            <span class="breadcrumb">CONTINUUM / <b id="breadcrumb">AI CHAT</b></span>
+            <h1 id="view-title">AI Chat Workspace</h1>
+          </div>
+          <div class="topbar-actions">
+            <span class="environment-label">LOCAL-FIRST</span>
+            <button id="header-clear" class="icon-button" type="button" title="Clear current conversation">Clear</button>
+          </div>
+        </header>
+
+        <section id="chat-view" class="view active">
+          <div class="chat-layout">
+            <div class="chat-main">
+              <div id="messages" class="messages" aria-live="polite">
+                <article class="welcome">
+                  <span class="welcome-kicker">EVIDENCE-FIRST INTELLIGENCE</span>
+                  <h2>Think clearly. Learn deliberately.</h2>
+                  <p>Continuum separates verified information, assumptions, and uncertainty. It learns from durable memory and explicit feedback—not from fabricated progress.</p>
+                  <div class="prompt-grid">
+                    <button data-prompt="Calculate 24 * (18 - 6)">Calculate an expression</button>
+                    <button data-prompt="What time is it?">Check local time</button>
+                    <button data-prompt="Analyze this text: Clear, direct language is easier to act on.">Analyze text</button>
+                  </div>
+                  <div class="mobile-pulse">
+                    <div><span>LEARNING ACTIVITY · 14 DAYS</span><b id="mobile-trend-value">0 today</b></div>
+                    <svg id="mobile-sparkline" class="sparkline" viewBox="0 0 220 72" role="img" aria-label="Learning activity trend"></svg>
+                  </div>
+                </article>
+              </div>
+              <form id="chat-form" class="composer">
+                <div class="composer-toolbar">
+                  <select id="provider-select" aria-label="Model provider"><option value="">Select a provider</option></select>
+                  <span class="toolbar-divider"></span>
+                  <select id="model-select" aria-label="Model"><option value="">Default model</option></select>
+                  <span class="composer-status" id="composer-status">No provider configured</span>
+                </div>
+                <textarea id="prompt" rows="2" maxlength="12000" placeholder="Ask Continuum…"></textarea>
+                <div class="composer-footer">
+                  <span>Enter to send · Shift + Enter for a new line</span>
+                  <button id="send" type="submit">Send <span>↗</span></button>
+                </div>
+              </form>
+            </div>
+            <aside class="context-panel">
+              <div class="context-heading"><span>CONTEXT</span><small id="context-count">0 memories</small></div>
+              <div class="context-block">
+                <h3>Active memory</h3>
+                <p id="context-summary">Relevant durable lessons and recent conversation will appear here.</p>
+              </div>
+              <div class="context-block">
+                <h3>Learning signals</h3>
+                <div class="signal-row"><span>Feedback</span><b id="feedback-count">0</b></div>
+                <div class="signal-row"><span>Durable lessons</span><b id="lesson-count">0</b></div>
+              </div>
+              <div class="context-block">
+                <h3>Learning activity · 14 days</h3>
+                <svg id="chat-sparkline" class="sparkline" viewBox="0 0 220 72" role="img" aria-label="Learning activity trend"></svg>
+                <div class="chart-caption"><span id="chat-trend-label">No activity yet</span><b id="chat-trend-value">0</b></div>
+              </div>
+              <div class="context-block">
+                <h3>Provider</h3>
+                <p id="provider-summary">Configure a provider in Model Providers.</p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section id="history-view" class="view">
+          <div class="page-heading">
+            <div><span class="eyebrow">CONVERSATION INDEX</span><h2>Conversation history</h2></div>
+            <button id="refresh-history" class="secondary-button">Refresh</button>
+          </div>
+          <div id="history-list" class="record-list"></div>
+        </section>
+
+        <section id="memory-view" class="view">
+          <div class="page-heading">
+            <div><span class="eyebrow">LOCAL MEMORY</span><h2>AI Memory</h2></div>
+            <div class="button-row">
+              <button id="consolidate-memory" class="secondary-button">Consolidate</button>
+              <button id="clear-memory" class="danger-button">Clear all</button>
+            </div>
+          </div>
+          <form id="learn-form" class="lesson-form">
+            <label for="lesson">Add a durable lesson</label>
+            <div><input id="lesson" required placeholder="Example: Prefer concise answers with evidence and examples."><button type="submit">Save lesson</button></div>
+          </form>
+          <div id="memory-list" class="record-list"></div>
+        </section>
+
+        <section id="knowledge-view" class="view">
+          <div class="page-heading">
+            <div><span class="eyebrow">CURATED CONTEXT</span><h2>Knowledge Base</h2></div>
+          </div>
+          <form id="knowledge-form" class="lesson-form">
+            <label for="knowledge-file">Upload TXT, MD, CSV, or JSON knowledge</label>
+            <div><input id="knowledge-file" type="file" accept=".txt,.md,.csv,.json" required><button type="submit">Index document</button></div>
+          </form>
+          <div class="filter-row"><input id="knowledge-search" placeholder="Search lessons and remembered context…"><span id="knowledge-count">0 records</span></div>
+          <div id="knowledge-list" class="record-list"></div>
+        </section>
+
+        <section id="learning-view" class="view">
+          <div class="page-heading"><div><span class="eyebrow">PERSISTENT LEARNING HISTORY</span><h2>Learning Activity</h2></div></div>
+          <div id="learning-list" class="record-list"></div>
+        </section>
+
+        <section id="feedback-view" class="view">
+          <div class="page-heading"><div><span class="eyebrow">USER SIGNALS</span><h2>Feedback Analysis</h2></div></div>
+          <div class="metric-grid" id="feedback-metrics"></div>
+          <div id="feedback-list" class="record-list"></div>
+        </section>
+
+        <section id="providers-view" class="view">
+          <div class="page-heading">
+            <div><span class="eyebrow">API CONFIGURATION</span><h2>Model Providers</h2></div>
+          </div>
+          <form id="provider-form" class="provider-form">
+            <div class="form-grid">
+              <label>Provider name<input id="provider-name" required placeholder="OpenAI"></label>
+              <label>Base URL<input id="provider-url" required placeholder="https://api.openai.com/v1"></label>
+              <label>API key<input id="provider-key" type="password" autocomplete="off" required placeholder="Stored encrypted on this backend"></label>
+              <label>Default model<input id="provider-model" required placeholder="gpt-4o-mini"></label>
+            </div>
+            <button type="submit">Add secure provider</button>
+            <p>Credentials are encrypted at rest on the local backend and are never returned by public APIs.</p>
+          </form>
+          <div id="provider-list" class="provider-list"></div>
+        </section>
+
+        <section id="analytics-view" class="view">
+          <div class="page-heading">
+            <div><span class="eyebrow">ACTUAL APPLICATION DATA</span><h2>Learning Analytics</h2></div>
+          </div>
+          <div class="metric-grid" id="metric-grid"></div>
+          <div class="chart-grid">
+            <article class="chart-panel"><header><span>Model usage</span><small>Recorded interactions</small></header><div id="model-chart" class="bar-chart"></div></article>
+            <article class="chart-panel"><header><span>Activity</span><small>Interaction types</small></header><div id="activity-chart" class="bar-chart"></div></article>
+          </div>
+        </section>
+
+        <section id="monitor-view" class="view">
+          <div class="page-heading">
+            <div><span class="eyebrow">RUNTIME TELEMETRY</span><h2>Performance Monitoring</h2></div>
+          </div>
+          <div class="metric-grid" id="monitor-grid"></div>
+          <div class="notice">Response latency and token usage are not fabricated. They are shown only when provider responses include measurable telemetry.</div>
+        </section>
+
+        <section id="settings-view" class="view">
+          <div class="page-heading">
+            <div><span class="eyebrow">APPLICATION</span><h2>Settings</h2></div>
+          </div>
+          <div class="settings-list">
+            <article><div><h3>Runtime</h3><p>All memory and provider credentials stay on this local backend.</p></div><span>Local-first</span></article>
+            <article><div><h3>API key handling</h3><p>Provider keys are encrypted at rest and omitted from public responses.</p></div><span>Encrypted</span></article>
+            <article><div><h3>Learning behavior</h3><p>Memory grows from interactions, lessons, and explicit feedback. It does not silently fine-tune model weights.</p></div><span>Inspectible</span></article>
+          </div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" role="status"></div>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>
