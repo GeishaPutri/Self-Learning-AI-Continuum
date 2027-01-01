@@ -11,5 +11,8 @@ dependencies = [
 agent-web = "agent_app.server:main"
 agent-cli = "agent_app.cli:main"
 
+[tool.setuptools]
+packages = ["agent_app"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
