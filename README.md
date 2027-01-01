@@ -10,7 +10,7 @@ modify model weights or claim autonomous fine-tuning.
 
 ## Repository
 
-https://github.com/GeishaPutri/Self-Learning-AI-Agents-Continuum
+https://github.com/GeishaPutri/Self-Learning-AI-Continuum
 
 ## Web interface
 
@@ -36,7 +36,7 @@ reports should follow [SECURITY.md](SECURITY.md).
 ### Linux
 
 ```bash
-git clone https://github.com/GeishaPutri/Self-Learning-AI-Agents-Continuum.git
+git clone https://github.com/GeishaPutri/Self-Learning-AI-Continuum.git
 cd Self-Learning-AI-Agents-Continuum
 python3 -m venv .venv
 source .venv/bin/activate
@@ -48,7 +48,7 @@ python -m agent_app.server
 ### Windows (PowerShell)
 
 ```powershell
-git clone https://github.com/GeishaPutri/Self-Learning-AI-Agents-Continuum.git
+git clone https://github.com/GeishaPutri/Self-Learning-AI-Continuum.git
 cd Self-Learning-AI-Agents-Continuum
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -68,7 +68,7 @@ Then activate and run the server again.
 ### macOS
 
 ```bash
-git clone https://github.com/GeishaPutri/Self-Learning-AI-Agents-Continuum.git
+git clone https://github.com/GeishaPutri/Self-Learning-AI-Continuum.git
 cd Self-Learning-AI-Agents-Continuum
 python3 -m venv .venv
 source .venv/bin/activate
